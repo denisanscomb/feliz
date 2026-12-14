@@ -1,24 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas!</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Feliz Navidanscomb 2026</title>
+  <style>
+    :root{ --red:#c8102e; --green:#1f7a4d; --gold:#f2b705; --cream:#fff8ea; --ink:#2b2320; }
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; }
+    body{
+      min-height:100vh; color:#fff; text-align:center;
+      font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 25% 60%, rgba(255,255,255,.5) 0 2px, transparent 3px),
+        radial-gradient(circle at 48% 22%, rgba(255,255,255,.6) 0 2px, transparent 3px),
+        radial-gradient(circle at 68% 48%, rgba(255,255,255,.5) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 18%, rgba(255,255,255,.6) 0 2px, transparent 3px),
+        radial-gradient(circle at 90% 72%, rgba(255,255,255,.5) 0 2px, transparent 3px),
+        linear-gradient(165deg, #0f5132 0%, #1f7a4d 50%, #0c3d27 100%);
+      background-attachment:fixed;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:40px 16px;
+    }
+    .snowline{ font-size:1.4rem; letter-spacing:10px; opacity:.85; }
+    h1{
+      margin:.15em 0 0; line-height:1.05;
+      font-size:clamp(2.6rem,11vw,5rem);
+      color:#fff; text-shadow:0 2px 0 var(--red), 0 5px 16px rgba(0,0,0,.4);
+    }
+    h1 .nav{ color:var(--gold); }
+    .tagline{ margin:.5em auto 0; font-style:italic; opacity:.92; max-width:30ch; font-size:clamp(1rem,3.6vw,1.2rem); }
+    .year{
+      display:inline-block; margin:18px 0 4px; padding:7px 20px; border-radius:30px;
+      background:var(--red); color:#fff; font-weight:bold; letter-spacing:3px;
+      box-shadow:0 5px 12px rgba(0,0,0,.3); border:2px solid var(--gold);
+    }
+    .cards{
+      list-style:none; padding:0; margin:30px auto 10px; width:100%; max-width:860px;
+      display:grid; gap:18px; grid-template-columns:1fr;
+    }
+    @media(min-width:680px){ .cards{ grid-template-columns:repeat(3,1fr); } }
+    .cards a{
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-decoration:none; color:var(--ink);
+      background:#fff8ea; border:5px solid #fff; border-radius:20px;
+      padding:26px 18px; min-height:170px;
+      box-shadow:0 10px 20px rgba(0,0,0,.28);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .cards a:hover{ transform:translateY(-5px); box-shadow:0 16px 28px rgba(0,0,0,.34); }
+    .cards .ico{ font-size:2.8rem; line-height:1; margin-bottom:10px; }
+    .cards .ttl{ font-size:1.25rem; font-weight:bold; color:var(--red); }
+    .cards .sub{ font-size:.86rem; color:#6a5e55; margin-top:4px; }
+    .cards a.carol{ background:#f6efff; }
+    .cards a.carol .ttl{ color:var(--green); }
+    footer{ margin-top:26px; opacity:.85; font-size:.85rem; }
+  </style>
 </head>
 <body>
-    <h1>Hello, Family!</h1>
-    <p>Merry Christmas!</p>
-    <p><br>watch this space for more info from Santa's little helpers</p>
-    <h1>Ho ho ho!!</h1>
-    <p><a href="itinerary.html">Go to Itinerary</a></p>
-    <p><a href="Movies.html">Go to Movies</a></p>
-    <p><a href="Cousins_Nativity_Play.html">Go to Cousin's Nativity Play</a></p>
-    <p><a href="secret.html">Go to Secret Santa (Grown-ups)</a></p>
-    <p><a href="secret-kids.html">Go to Secret Santa (Kids)</a></p>
-    <p><a href="knocklofty.html">Go to Knocklofty Room Plan</a></p>
-    <p><a href="script.html">Go to Script</a></p>
-    <p><a href="washingup.html">Go to Washing Up Rota</a></p>
+  <div class="snowline">&#10052;&#65039; &#128037; &#127876; &#128037; &#10052;&#65039;</div>
+  <h1>Feliz&nbsp;<span class="nav">Navid</span>anscomb</h1>
+  <p class="tagline">Merry Christmas from the whole family &mdash; welcome to our little Christmas HQ.</p>
+  <div class="year">&#127876; CHRISTMAS 2026 &#127876;</div>
+
+  <ul class="cards">
+    <li>
+      <a href="secret-kids.html">
+        <span class="ico">&#127877;</span>
+        <span class="ttl">Kids' Secret Santa</span>
+        <span class="sub">Tap your face to see who you&rsquo;ve got</span>
+      </a>
+    </li>
+    <li>
+      <a href="secret.html">
+        <span class="ico">&#127873;</span>
+        <span class="ttl">Grown-ups' Secret Santa</span>
+        <span class="sub">Click your photo for your match</span>
+      </a>
+    </li>
+    <li>
+      <a class="carol" href="carol.html">
+        <span class="ico">&#128220;</span>
+        <span class="ttl">A Christmas Carol</span>
+        <span class="sub">The family play &mdash; cast &amp; script</span>
+      </a>
+    </li>
+  </ul>
+
+  <footer>Ho ho ho! &#127877;</footer>
 </body>
 </html>

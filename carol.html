@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>A Christmas Carol</title>
+  <style>
+    :root{ --red:#b11226; --green:#1f7a4d; --gold:#c8962a; --ink:#2b2320; --cream:#fcf6ea; }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; color:var(--ink); line-height:1.6;
+      font-family:Georgia,'Times New Roman',serif;
+      background:var(--cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(31,122,77,.05) 0 10px, transparent 11px),
+        radial-gradient(circle at 85% 30%, rgba(177,18,38,.05) 0 10px, transparent 11px);
+    }
+    .wrap{ max-width:760px; margin:0 auto; padding:24px 18px 70px; }
+    header.hero{ text-align:center; padding:28px 0 10px; border-bottom:3px double var(--gold); }
+    .year{ letter-spacing:3px; text-transform:uppercase; font-size:.8rem; color:var(--red); font-weight:bold; }
+    h1{ font-size:clamp(2rem,7vw,3.2rem); margin:.2em 0 .1em; color:var(--red);
+        text-shadow:1px 1px 0 #fff, 2px 2px 3px rgba(0,0,0,.12); }
+    .byline{ font-style:italic; color:#6a5e55; margin:.2em 0; }
+    .music{ font-size:.9rem; color:var(--green); font-weight:bold; }
+    h2.sec{ color:var(--green); border-bottom:2px solid var(--gold); padding-bottom:.2em;
+            margin-top:2.2em; font-size:1.5rem; }
+    /* cast */
+    .cast{ list-style:none; padding:0; margin:0; display:grid; gap:7px; }
+    .cast li{ background:#fff; border:1px solid #e7dcc6; border-left:5px solid var(--green);
+              border-radius:8px; padding:9px 12px; }
+    .cast .role{ color:var(--ink); }
+    .cast .who{ color:var(--red); font-weight:bold; }
+    .cast .cost{ display:block; font-size:.82rem; color:#8a7d72; font-style:italic; }
+    .note{ font-size:.9rem; color:#6a5e55; font-style:italic; margin:.4em 0; text-align:center; }
+    details.story{ margin-top:1em; background:#fff; border:1px solid #e7dcc6; border-radius:10px; padding:6px 16px; }
+    details.story summary{ cursor:pointer; font-weight:bold; color:var(--green); padding:8px 0; }
+    details.story p{ margin:.6em 0; }
+    details.story b{ color:var(--red); }
+    /* script */
+    .scene{ text-align:center; color:#fff; background:var(--red); border-radius:10px;
+            padding:8px 14px; margin:2.4em 0 .6em; font-size:1.3rem; letter-spacing:1px; }
+    .setting{ font-style:italic; color:#6a5e55; background:#fff; border:1px dashed #d9c8a6;
+              border-radius:8px; padding:8px 12px; }
+    p.l{ margin:.55em 0; }
+    p.l .who{ color:var(--red); font-weight:bold; }
+    p.l.narr{ color:#4a4038; }
+    p.l.narr .who{ color:var(--green); }
+    p.sd{ color:#857a6f; font-style:italic; margin:.5em 0 .5em 1.2em; }
+    p.sd::before{ content:"\1F3AD\00a0"; }
+    .end{ text-align:center; color:var(--gold); letter-spacing:2px; font-size:.8rem;
+          text-transform:uppercase; margin:1em 0 .2em; }
+    .curtain{ text-align:center; font-size:1.4rem; color:var(--red); font-weight:bold; margin:2em 0 0; }
+    .home{ display:block; width:max-content; margin:36px auto 0; text-decoration:none; color:#fff;
+           background:var(--green); padding:11px 22px; border-radius:30px; font-family:system-ui,sans-serif;
+           font-weight:bold; box-shadow:0 5px 10px rgba(0,0,0,.2); }
+    .home:hover{ background:#166138; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="year">🎄 Christmas 2026 🎄</div>
+    <h1>A Christmas Carol</h1>
+    <p class="byline">Written by Charles Dickens &middot; adapted by Milly &amp; Bebe</p>
+    <p class="music">Music: Blue</p>
+  </header>
+
+  <h2 class="sec">The Cast</h2>
+  <p class="note">In order of appearance &middot; costumes in green</p>
+  <ul class="cast">
+    <li><span class="role">Narrator <em>(no need to memorise lines)</em>:</span> <span class="who">Madeleine</span></li>
+    <li><span class="role">Scrooge:</span> <span class="who">Bebe</span><span class="cost">Top hat, black coat, night gown</span></li>
+    <li><span class="role">Bob Cratchit:</span> <span class="who">Rafa</span></li>
+    <li><span class="role">Fred:</span> <span class="who">Nando</span></li>
+    <li><span class="role">Collector 1:</span> <span class="who">Naomi</span></li>
+    <li><span class="role">Collector 2:</span> <span class="who">Elsa</span></li>
+    <li><span class="role">Jacob Marley:</span> <span class="who">Sebastian</span><span class="cost">Chain</span></li>
+    <li><span class="role">Ghostlettes:</span> <span class="who">Rafeeq &amp; Luke</span></li>
+    <li><span class="role">The Ghost of Christmas Past:</span> <span class="who">Milly</span><span class="cost">White robe</span></li>
+    <li><span class="role">Fozziwig:</span> <span class="who">Nasser</span></li>
+    <li><span class="role">Belle:</span> <span class="who">Elsa</span><span class="cost">Pink dress</span></li>
+    <li><span class="role">The Ghost of Christmas Present:</span> <span class="who">Madeleine</span><span class="cost">Green robe</span></li>
+    <li><span class="role">Mrs. Cratchit:</span> <span class="who">Naomi</span><span class="cost">Blue dress with apron</span></li>
+    <li><span class="role">Martha Cratchit:</span> <span class="who">Juliet</span><span class="cost">Blue top and skirt</span></li>
+    <li><span class="role">Peter Cratchit:</span> <span class="who">Fatima</span></li>
+    <li><span class="role">Tiny Tim:</span> <span class="who">Felix</span><span class="cost">Crutch</span></li>
+    <li><span class="role">Cratchit Children:</span> <span class="who">Luke &amp; Rafeeq</span></li>
+    <li><span class="role">The Ghost of Christmas Yet to Come:</span> <span class="who">Nasser</span><span class="cost">Black robe</span></li>
+    <li><span class="role">Girl on Christmas:</span> <span class="who">Fatima</span><span class="cost">Michael Jackson chicken</span></li>
+  </ul>
+  <p class="note">Everyone wears pyjamas in the last scene!</p>
+
+  <details class="story">
+    <summary>The Story (plot summary)</summary>
+    <p><b>Scene 1:</b> Scrooge and Bob Cratchit are in the office on Christmas Eve. It is very cold, and Bob works over a candle to stay warm because Scrooge won't give him an extra piece of coal. Fred, Scrooge's nephew, asks Scrooge to celebrate Christmas with him, which Scrooge miserably denies. Two girls come and ask for charity money, which he refuses. Bob asks for a day off for Christmas, and Scrooge reluctantly agrees — so long as he comes in extra early the next morning.</p>
+    <p><b>Scene 2:</b> Scrooge gets home and is about to sleep when he has strange dreams of his old business partner Jacob Marley, who appears as a ghost tied in chains. Marley warns that Scrooge's selfishness and greed will doom him to wander without comfort unless he changes — and that three spirits will visit him, his chance at redemption.</p>
+    <p><b>Scene 3:</b> When the clock strikes one, the Ghost of Christmas Past arrives and takes Scrooge to a lively party from his past, where his fiancée Belle breaks off their engagement because he cares more about money than her. Scrooge is filled with guilt and asks to be returned to his bed.</p>
+    <p><b>Scene 4:</b> The Ghost of Christmas Present takes Scrooge to the Cratchit household's modest Christmas, where Bob toasts him as "the founder of the feast." Scrooge feels guilt for Tiny Tim.</p>
+    <p><b>Scene 5:</b> The Ghost of Christmas Yet to Come shows Scrooge a shop selling a dead man's belongings, then the Cratchits mourning Tiny Tim, and finally Scrooge's own gravestone. Scrooge drops to his knees and pleads that he can change.</p>
+    <p><b>Scene 6:</b> Scrooge wakes on Christmas filled with joy. He buys a huge turkey, gives the beggars a generous donation, raises Bob's salary and becomes a second father to Tiny Tim, who lives. He makes up with Fred. The whole cast breaks into the 'Babydoll Dance' in pyjamas.</p>
+  </details>
+
+  <h2 class="sec">The Play</h2>
+
+  <div class="scene">Scene 1</div>
+  <p class="setting">Scrooge and Bob Cratchit are sitting in Scrooge's office. It is cold and dark, with just a desk for Scrooge and a small chair and desk for Bob.</p>
+  <p class="l narr"><span class="who">Narrator:</span> Hello everyone, and a Merry Christmas to you all! We welcome you to our Christmas play, or should I say, our Christmas Carol. Our tale starts with a man. An angry, selfish, wrenching, covetous old man. He went by the name of Ebenezer Scrooge.</p>
+  <p class="l"><span class="who">Scrooge:</span> Christmas. Christmas is a very &hellip; beneficial time. People, readying great feasts, hosting parties, giving presents, spending the mortgage. Christmas time is the harvest time for money lenders. Now Mr. Cratchit, we must deal with the eviction notices.</p>
+  <p class="sd">(Scrooge produces a large pile of papers and hands them to Bob, who takes them and puts them on his desk.)</p>
+  <p class="l narr"><span class="who">Narrator:</span> Mr. Bob Cratchit, a kind young fellow. He is Scrooge's employee, poorly treated and underpaid.</p>
+  <p class="l"><span class="who">Bob:</span> If you please Mr. Scrooge, it is very cold, my fingers are practically icicles. Can I put an extra coal on the fire?</p>
+  <p class="l"><span class="who">Scrooge:</span> I wonder what the temperature would be like if you were working on the streets!</p>
+  <p class="l"><span class="who">Bob:</span> I'm sorry for asking.</p>
+  <p class="l narr"><span class="who">Narrator:</span> At that moment, Scrooge's nephew Fred arrived at the door. He is Scrooge's only living relative!</p>
+  <p class="sd">(Fred knocks on the door.)</p>
+  <p class="l"><span class="who">Fred:</span> Dear uncle?</p>
+  <p class="sd">(Walks in.)</p>
+  <p class="l"><span class="who">Fred:</span> Merry Christmas!</p>
+  <p class="l"><span class="who">Scrooge:</span> Bah humbug.</p>
+  <p class="l"><span class="who">Fred:</span> But uncle, Christmas is time for happiness, love, charity. Without putting a penny on your plate, Christmas serves you in so many ways. Why, come to my house! Me and the wife are hosting a big party. Please come along!</p>
+  <p class="l"><span class="who">Scrooge:</span> Wife? Pfft, why would you ever get married?</p>
+  <p class="l"><span class="who">Fred:</span> Why? Because we love each other!</p>
+  <p class="l"><span class="who">Scrooge:</span> Ha! Only thing sillier than 'Merry Christmas'!</p>
+  <p class="sd">(Fred looks taken aback.)</p>
+  <p class="l narr"><span class="who">Narrator:</span> At this time of year, it is a custom for kind people to go around businesses, collecting money for charity.</p>
+  <p class="sd">(Two girls come in, one is playing 'Jingle Bells' on the violin.)</p>
+  <p class="l"><span class="who">Fred:</span> <em>(Clapping)</em> Well that was lovely!</p>
+  <p class="l"><span class="who">Collector 1:</span> Are you Mr. Scrooge?</p>
+  <p class="l"><span class="who">Scrooge:</span> Yes, and you are?</p>
+  <p class="l"><span class="who">Collector 2:</span> We work for a charity!</p>
+  <p class="l"><span class="who">Collector 1:</span> We are looking for some donations!</p>
+  <p class="l"><span class="who">Fred:</span> You have hit the jackpot! My dear uncle Scrooge, well he is a very generous man! And he has a lot to give.</p>
+  <p class="l"><span class="who">Scrooge:</span> Fred!</p>
+  <p class="l"><span class="who">Collector 2:</span> So how much should we put you down for?</p>
+  <p class="l"><span class="who">Scrooge:</span> I wish &hellip; to be left alone.</p>
+  <p class="sd">(All collectors gasp.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Fred, have you anywhere else to be?</p>
+  <p class="l"><span class="who">Fred:</span> Yes, indeed I must go prepare for the party! But I do have some change to spare for the poor.</p>
+  <p class="sd">(Fred gives the Collectors some money, and they are very happy.)</p>
+  <p class="l"><span class="who">Fred:</span> I am sorry for disturbing you uncle, I will leave you to your own glum celebrations. Merry Christmas anyways! Merry Christmas Bob!</p>
+  <p class="l"><span class="who">Bob:</span> Merry Christmas Fred!</p>
+  <p class="l"><span class="who">Collector 1:</span> Mr. Scrooge, are you sure you don't want to donate?</p>
+  <p class="l"><span class="who">Scrooge:</span> I don't care to help the poor. Leave.</p>
+  <p class="l"><span class="who">Collector 2:</span> How dare you!</p>
+  <p class="sd">(Collectors leave.)</p>
+  <p class="l"><span class="who">Bob:</span> Mr. Scrooge?</p>
+  <p class="l"><span class="who">Scrooge:</span> Yes?</p>
+  <p class="l"><span class="who">Bob:</span> As tomorrow's Christmas, I was wondering &ndash;</p>
+  <p class="l"><span class="who">Scrooge:</span> Business as usual.</p>
+  <p class="l"><span class="who">Bob:</span> Could I have lunch with my family?</p>
+  <p class="l"><span class="who">Scrooge:</span> Fine. But you have to make up the time off.</p>
+  <p class="l"><span class="who">Bob:</span> Thank you Mr. Scrooge!</p>
+  <p class="sd">(Picks up belongings.)</p>
+  <p class="l"><span class="who">Bob:</span> Merry Christmas Mr. Scrooge!</p>
+  <p class="sd">(Bob exits.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Bah Humbug.</p>
+  <p class="end">End of scene</p>
+
+  <div class="scene">Scene 2</div>
+  <p class="setting">Scrooge is outside his house, and is going inside.</p>
+  <p class="l narr"><span class="who">Narrator:</span> Scrooge lives in a dark old house, which once belonged to his old business partner, Jacob Marley. Jacob Marley died 7 years previously.</p>
+  <p class="sd">(Scrooge walks inside the house.)</p>
+  <p class="sd">(Jacob's voice is heard.)</p>
+  <p class="l"><span class="who">Jacob:</span> Scrooooooooooge!</p>
+  <p class="l"><span class="who">Scrooge:</span> What was that!</p>
+  <p class="sd">(Scrooge looks around.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Must have been the wind. For a moment there I thought I heard Jacob Marley &hellip;</p>
+  <p class="l narr"><span class="who">Narrator:</span> Usually, Scrooge did not light any candles because they were expensive, but on this occasion, Scrooge decided to light one, as he was wary of the mysterious voice he had heard.</p>
+  <p class="sd">(Scrooge lights a candle and walks to his bedroom.)</p>
+  <p class="sd">(Scrooge takes off coat to reveal nightdress.)</p>
+  <p class="sd">(Scrooge sits down and begins to read.)</p>
+  <p class="sd">(A bell starts ringing.)</p>
+  <p class="sd">(Scrooge's candle goes out.)</p>
+  <p class="sd">(Scrooge gets up from his chair, scared and looking around.)</p>
+  <p class="sd">(Jacob Marley arrives, with the Ghostlettes by his side, holding his chains.)</p>
+  <p class="l"><span class="who">Jacob:</span> Well hello Scrooge!</p>
+  <p class="l"><span class="who">Scrooge:</span> Who are you?!</p>
+  <p class="l"><span class="who">Jacob:</span> Don't you recognise me? It is I, Jacob Marley. And, of course, the Ghostlettes. Jacob and the Ghostlettes!</p>
+  <p class="l"><span class="who">Scrooge:</span> You aren't Jacob Marley! He is dead! I must be dreaming!</p>
+  <p class="sd">(Pinches himself.)</p>
+  <p class="l"><span class="who">Scrooge:</span> No, not dreaming. I must have eaten something! Yes, that's it, you &hellip; undigested ham! Or off cream! You are no Jacob Marley!</p>
+  <p class="l"><span class="who">Jacob:</span> You are wrong Scrooge! Whilst I am not the living version of Jacob Marley, I am his spirit. I am here to warn you!</p>
+  <p class="l"><span class="who">Scrooge:</span> Of what?</p>
+  <p class="l"><span class="who">Jacob:</span> These chains were formed by my bad deeds in life, and in death these chains hold me captive; I will be weighed down for eternity! You, Scrooge, have a very long chain already. You must right your wrongs or you will be doomed to the same fate as I!</p>
+  <p class="l"><span class="who">Scrooge:</span> <em>(Pleading)</em> Why are you telling me this? What can I do to change my future?</p>
+  <p class="l"><span class="who">Jacob:</span> You will be haunted by three ghosts. They are your only chance to change both your ways and your future! Expect the first when the clock strikes 1!</p>
+  <p class="l"><span class="who">Scrooge:</span> Ghosts?</p>
+  <p class="l"><span class="who">Jacob:</span> You must change!</p>
+  <p class="sd">(Jacob and the Ghostlettes slowly exit.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Jacob no! Don't go! You mustn't leave me like this! Change? How can I change?!</p>
+  <p class="end">End of scene</p>
+
+  <div class="scene">Scene 3</div>
+  <p class="setting">Scrooge, unsettled, sits waiting in his chair. He starts to doze off to sleep.</p>
+  <p class="l narr"><span class="who">Narrator:</span> Scrooge was deeply unsettled by the visit from the spirit of Jacob Marley. Despite his fear for the clock to strike 1, he started to doze off.</p>
+  <p class="sd">(Clock strikes 1.)</p>
+  <p class="sd">(Scrooge sits up, quickly.)</p>
+  <p class="sd">(Scrooge's candle blows out.)</p>
+  <p class="sd">(The Ghost of Christmas Past arrives.)</p>
+  <p class="l"><span class="who">Past:</span> I am the Ghost of Christmas Past.</p>
+  <p class="l"><span class="who">Scrooge:</span> <em>(Terrified)</em> Past? Why are you here?</p>
+  <p class="l"><span class="who">Past:</span> I am here to save you from your future, I am your chance of redemption. Take my hand and we will fly to a different time.</p>
+  <p class="sd">(Scrooge takes Past's hand.)</p>
+  <p class="l"><span class="who">Scrooge:</span> A few hours ago, I would have said that was not possible, but now &ndash;</p>
+  <p class="sd">(They fly up into the air.)</p>
+  <p class="l"><span class="who">Past:</span> Watch out for pigeons!</p>
+  <p class="sd">(They arrive outside a lively party scene.)</p>
+  <p class="l narr"><span class="who">Narrator:</span> They arrive outside a lively party from Scrooge's past.</p>
+  <p class="l"><span class="who">Scrooge:</span> Look! There's Fozziwig, my old employer!</p>
+  <p class="l"><span class="who">Fozziwig:</span> Thank you for coming everyone!</p>
+  <p class="l"><span class="who">Scrooge:</span> Oh, the great Fozziwig Christmas party! I remember it like it was yesterday!</p>
+  <p class="sd">(Past leads Scrooge into the party.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Hello everybody! Look, there's Jacob when he was still alive! Jacob! Hello!</p>
+  <p class="l"><span class="who">Past:</span> Nobody can hear or see you.</p>
+  <p class="l"><span class="who">Scrooge:</span> I see.</p>
+  <p class="sd">(Everyone is dancing, talking, and drinking juice.)</p>
+  <p class="sd">(Belle walks in.)</p>
+  <p class="l"><span class="who">Fozziwig:</span> Now for our guest of honour, who is going to sing us a song!</p>
+  <p class="l"><span class="who">Scrooge:</span> Belle.</p>
+  <p class="l"><span class="who">Past:</span> That was the night you met.</p>
+  <p class="sd">(Belle walks to the front, and everybody goes silent. She begins to sing 'Sans Day Carol', and people either smile and watch or dance.)</p>
+  <p class="l"><span class="who">Scrooge:</span> What a lovely girl she was.</p>
+  <p class="l"><span class="who">Past:</span> Do you also remember &hellip; the other Christmas Eve you spent with that young lady?</p>
+  <p class="sd">(Everybody from the party all run off stage. Once they are all offstage, Belle walks on.)</p>
+  <p class="l"><span class="who">Belle:</span> Scrooge! I am here! Where are you?</p>
+  <p class="l"><span class="who">Scrooge:</span> <em>(Recording offstage)</em> Hello Belle. I am just checking the payment money in the back.</p>
+  <p class="l"><span class="who">Belle:</span> This is the 2nd Christmas Eve we have meant to be married! Maybe this is finally the year it happens! Take a break from work. I feel we never see each other anymore.</p>
+  <p class="l"><span class="who">Scrooge:</span> Don't be silly Belle! You know, we couldn't even afford a proper house. Things aren't going as well with the business as I had hoped.</p>
+  <p class="l"><span class="who">Belle:</span> But Ebenezer! You say this every time I bring it up. It's not what matters.</p>
+  <p class="l"><span class="who">Scrooge:</span> This is for your own good, Belle. You know I love you.</p>
+  <p class="l"><span class="who">Belle:</span> You won't even come away from your work to speak to me, look me in the eye! You know, I think for a while you did love me. But now, money is the only thing you truly love. You love your money more than you love me!</p>
+  <p class="l"><span class="who">Scrooge:</span> Belle.</p>
+  <p class="l"><span class="who">Belle:</span> It's true. I must say goodbye. Merry Christmas.</p>
+  <p class="sd">(Belle leaves.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Bah Humbug.</p>
+  <p class="l"><span class="who">Past:</span> Your obsession with money lost you that sweet girl.</p>
+  <p class="l"><span class="who">Scrooge:</span> <em>(Present)</em> Why are you showing me such awful memories? Take me back!</p>
+  <p class="l"><span class="who">Past:</span> You made the memories.</p>
+  <p class="l"><span class="who">Scrooge:</span> Take me home!</p>
+  <p class="sd">(The Ghost of Christmas Past takes Scrooge's hand and they fly back to his bedroom. The Ghost of Christmas Past disappears.)</p>
+  <p class="end">End of scene</p>
+
+  <div class="scene">Scene 4</div>
+  <p class="setting">Scrooge is sitting on his bed, feeling sorry for himself.</p>
+  <p class="l narr"><span class="who">Narrator:</span> Scrooge was left alone in his bedroom, feeling sorry for himself. This was, until the clock struck two, and the second ghost arrived.</p>
+  <p class="sd">(Clock strikes 2.)</p>
+  <p class="sd">(Scrooge gets up and looks round.)</p>
+  <p class="sd">(The Ghost of Christmas Present arrives, very jolly.)</p>
+  <p class="l"><span class="who">Present:</span> Hello! It is I, the Ghost of Christmas Present!</p>
+  <p class="l"><span class="who">Scrooge:</span> Hello.</p>
+  <p class="l"><span class="who">Present:</span> Well come along then! Before the night is over, you too will think that yule is cool.</p>
+  <p class="sd">(The Ghost of Christmas Present holds Scrooge's hand and they fly off to the Cratchit's house.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Where are we?</p>
+  <p class="l"><span class="who">Present:</span> Don't you know? We are at the Cratchit house!</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> Everyone, come for dinner!</p>
+  <p class="l"><span class="who">Scrooge:</span> Who is that?</p>
+  <p class="l"><span class="who">Present:</span> Mrs. Cratchit.</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> Martha! Stop eating the brussel sprouts!</p>
+  <p class="l"><span class="who">Martha:</span> But I'm hungry!</p>
+  <p class="l"><span class="who">Peter:</span> We have to wait for Tiny Tim and Father!</p>
+  <p class="l"><span class="who">Scrooge:</span> Who is Tiny Tim?</p>
+  <p class="l"><span class="who">Present:</span> He is their son. He is the kindest young boy you will meet, but sadly he is not well, and he needs medical assistance that the Cratchits cannot afford.</p>
+  <p class="l"><span class="who">Scrooge:</span> Oh.</p>
+  <p class="sd">(Tiny Tim and Bob walk in and the whole family run to the door to greet them.)</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> They're home!</p>
+  <p class="l"><span class="who">Bob:</span> Hello everyone.</p>
+  <p class="l"><span class="who">Tiny Tim:</span> Hi!</p>
+  <p class="l"><span class="who">Martha:</span> We can eat now!</p>
+  <p class="sd">(They all go to the table.)</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> How was church?</p>
+  <p class="l"><span class="who">Bob:</span> Very nice. Tim was as good as gold!</p>
+  <p class="l"><span class="who">Present:</span> This is one of the most merry times of year for the Cratchits.</p>
+  <p class="l"><span class="who">Scrooge:</span> But &hellip; they have such a small turkey. With his wages I think they've had to improvise. It looks more like a guinea pig to me.</p>
+  <p class="l"><span class="who">Present:</span> They are grateful for what they have.</p>
+  <p class="l"><span class="who">Peter:</span> Father, why don't you say something?</p>
+  <p class="l"><span class="who">Bob:</span> Yes! We must thank Mr. Scrooge for his generosity.</p>
+  <p class="l"><span class="who">Scrooge:</span> Me?</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> I don't want to hear that man's name. He treats you terribly!</p>
+  <p class="l"><span class="who">Tiny Tim:</span> But mum, he can't be all bad.</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> Fine. Just because it's Christmas.</p>
+  <p class="l"><span class="who">Bob:</span> To the founder of the feast!</p>
+  <p class="l"><span class="who">All:</span> To the founder of the feast!</p>
+  <p class="l"><span class="who">Tiny Tim:</span> God bless us, everyone!</p>
+  <p class="sd">(Everyone laughs and smiles, and begins eating.)</p>
+  <p class="l"><span class="who">Scrooge:</span> What a precious child. May I ask, what will happen to that boy?</p>
+  <p class="l"><span class="who">Present:</span> I cannot answer that question. But soon, you may find out&hellip;</p>
+  <p class="sd">(The Ghost of Christmas Present disappears, and the Cratchits run off.)</p>
+  <p class="end">End of scene</p>
+
+  <div class="scene">Scene 5</div>
+  <p class="setting">Scrooge is standing alone, until the Ghost of Christmas Yet to Come arrives.</p>
+  <p class="l narr"><span class="who">Narrator:</span> Although Scrooge did feel remorse for his treatment of his fiancée and the Cratchits, it was not clear he had changed. But there was still one more ghost, the Ghost of Christmas Yet to Come.</p>
+  <p class="sd">(The Ghost of Christmas Yet to Come appears.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Hello, Ghost number three. You don't talk?</p>
+  <p class="sd">(The Ghost of Christmas Yet to Come points.)</p>
+  <p class="l"><span class="who">Scrooge:</span> I understand, the night is drawing to a close. Let's go.</p>
+  <p class="sd">(The Ghost of Christmas Yet to Come holds out his hand and Scrooge takes it, and they fly to the Cratchit's house.)</p>
+  <p class="l"><span class="who">Scrooge:</span> I've just been here! What are we doing here again? Wait a moment, something looks &hellip; different.</p>
+  <p class="sd">(Mrs. Cratchit is crying.)</p>
+  <p class="l"><span class="who">Martha:</span> Don't cry.</p>
+  <p class="l"><span class="who">Peter:</span> She can't help it.</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> I miss Tiny Tim!</p>
+  <p class="l"><span class="who">Scrooge:</span> Tiny Tim? What's happened to him?</p>
+  <p class="sd">(Bob walks in.)</p>
+  <p class="l"><span class="who">Bob:</span> Church wasn't the same without him.</p>
+  <p class="l"><span class="who">Mrs. Cratchit:</span> Nothing is!</p>
+  <p class="l"><span class="who">Bob:</span> We just couldn't afford the care he needed.</p>
+  <p class="l"><span class="who">Scrooge:</span> No! That poor boy.</p>
+  <p class="sd">(Scrooge and the Ghost of Christmas Yet to Come fly to a graveyard.)</p>
+  <p class="l narr"><span class="who">Narrator:</span> The Ghost makes one last stop at the graveyard, and shows Scrooge his own future grave.</p>
+  <p class="sd">(The Ghost of Christmas Yet to Come points at the grave.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Ebenezer Scrooge. Please tell me, are these the shadows of the future that will come, or only the future that may come? I will change! I will obey the lessons of the Spirits! I want to help the Cratchits. I don't want to die alone! Please, I have changed!</p>
+  <p class="sd">(The Ghost of Christmas Yet to Come and Scrooge fly back to Scrooge's room, where he is left lying on his bed, crying.)</p>
+  <p class="end">End of scene</p>
+
+  <div class="scene">Scene 6</div>
+  <p class="setting">Scrooge is lying on his bed, crying.</p>
+  <p class="sd">(The clock strikes.)</p>
+  <p class="l"><span class="who">Scrooge:</span> <em>(Gasps)</em> I'm here! I'm home!</p>
+  <p class="sd">(Scrooge walks around the room.)</p>
+  <p class="l"><span class="who">Scrooge:</span> There are so many things I want to do! I have a chance!</p>
+  <p class="sd">(Scrooge goes to his window.)</p>
+  <p class="l"><span class="who">Scrooge:</span> You there! Yes you, hello!</p>
+  <p class="l"><span class="who">Young Girl:</span> Umm &hellip; Yes?</p>
+  <p class="l"><span class="who">Scrooge:</span> What day is it?</p>
+  <p class="l"><span class="who">Young Girl:</span> Well it's Christmas!</p>
+  <p class="l"><span class="who">Scrooge:</span> It's been one night! Could you do me a favour?</p>
+  <p class="l"><span class="who">Young Girl:</span> Yes.</p>
+  <p class="l"><span class="who">Scrooge:</span> Do you know the Butcher's a block away? Go there and buy the biggest chicken you can find!</p>
+  <p class="l"><span class="who">Young Girl:</span> With what money?</p>
+  <p class="l"><span class="who">Scrooge:</span> Here! Have 7 shillings! And have another for yourself! Meet me at the Cratchit house!</p>
+  <p class="sd">(Scrooge throws down a pouch of money.)</p>
+  <p class="l"><span class="who">Young Girl:</span> Yes of course! Thank you!</p>
+  <p class="sd">(The Young Girl runs off.)</p>
+  <p class="sd">(Scrooge comes down onto the street and runs to the Charity Collectors.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Hello!</p>
+  <p class="l"><span class="who">Collector 1:</span> What do you want?</p>
+  <p class="l"><span class="who">Scrooge:</span> I want to donate a large sum of money.</p>
+  <p class="l"><span class="who">Collector 2:</span> Really?</p>
+  <p class="l"><span class="who">Scrooge:</span> One Hundred Shillings!</p>
+  <p class="sd">(Both Collectors gasp.)</p>
+  <p class="l"><span class="who">Both Collectors:</span> Thank you!</p>
+  <p class="sd">(Young Girl runs back in chicken costume.)</p>
+  <p class="l"><span class="who">Young Girl:</span> I got the chicken!</p>
+  <p class="l"><span class="who">Scrooge:</span> You are one groovy chicken!</p>
+  <p class="l"><span class="who">Young Girl:</span> You got that right! I'm a Michael Jackson chicken!</p>
+  <p class="sd">('Babydoll' by Jamie Miller begins.)</p>
+  <p class="l"><span class="who">Scrooge:</span> Come along with me, there is a big celebration to be had!</p>
+  <p class="sd">(A big crowd follows Scrooge and they arrive at the Cratchit's house.)</p>
+  <p class="sd">(Scrooge knocks on door.)</p>
+  <p class="sd">(Bob opens door.)</p>
+  <p class="l"><span class="who">Bob:</span> Hello Mr. Scrooge! Why are you here?</p>
+  <p class="l"><span class="who">Scrooge:</span> I am here to tell you something.</p>
+  <p class="l"><span class="who">Bob:</span> Oh ok&hellip; If this is about me not being at work, I thought we agreed &ndash;</p>
+  <p class="l"><span class="who">Scrooge:</span> I am raising your salary.</p>
+  <p class="l"><span class="who">Bob:</span> Really? Thank you so much!</p>
+  <p class="l"><span class="who">Scrooge:</span> I have brought a massive chicken, and some fellow merry people. Let's celebrate Christmas together.</p>
+  <p class="l"><span class="who">Bob:</span> Yesterday, I thought you said you didn't like Christmas.</p>
+  <p class="l"><span class="who">Scrooge:</span> I am not the same man I was yesterday.</p>
+  <p class="sd">(Everyone goes in.)</p>
+  <p class="l narr"><span class="who">Narrator:</span> So Scrooge was a changed man. He became like a second father to Tiny Tim, who, with Bob's new salary, got the help he needed and lived. Scrooge invited Fred to the party.</p>
+  <p class="l"><span class="who">Fred:</span> I'm so glad you've turned a corner on Christmas, uncle.</p>
+  <p class="l"><span class="who">Scrooge:</span> So am I!</p>
+  <p class="l narr"><span class="who">Narrator:</span> Even Belle got an invite.</p>
+  <p class="l"><span class="who">Scrooge:</span> I'm sorry for the way I acted all those years ago.</p>
+  <p class="l"><span class="who">Belle:</span> It's ok, I always knew you weren't truly bad.</p>
+  <p class="l narr"><span class="who">Narrator:</span> Scrooge felt more joy than he ever had about his money. And he realized the most important thing is family. Feliz Navidanscomb!</p>
+  <p class="sd">(Everyone does the 'Babydoll' dance.)</p>
+
+  <p class="curtain">&#127881; The End &#127881;</p>
+
+  <a class="home" href="index.html">&larr; Back to home</a>
+
+</div>
+</body>
+</html>
