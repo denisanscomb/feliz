@@ -31,7 +31,9 @@
               border-radius:8px; padding:9px 12px; }
     .cast .role{ color:var(--ink); }
     .cast .who{ color:var(--red); font-weight:bold; }
-    .cast .cost{ display:block; font-size:.82rem; color:#8a7d72; font-style:italic; }
+    .cast .cost{ display:inline-block; margin-top:7px; font-size:.78rem; color:var(--green);
+                 background:#eaf5ee; border:1px solid #bfe0cc; border-radius:20px; padding:3px 11px; }
+    .cast .cost::before{ content:"\1F381\00a0 We can provide: "; font-weight:bold; }
     .note{ font-size:.9rem; color:#6a5e55; font-style:italic; margin:.4em 0; text-align:center; }
     details.story{ margin-top:1em; background:#fff; border:1px solid #e7dcc6; border-radius:10px; padding:6px 16px; }
     details.story summary{ cursor:pointer; font-weight:bold; color:var(--green); padding:8px 0; }
@@ -68,7 +70,7 @@
   </header>
 
   <h2 class="sec">The Cast</h2>
-  <p class="note">In order of appearance &middot; costumes in green</p>
+  <p class="note">In order of appearance. Where a green label is shown, that&rsquo;s a costume <strong>we can provide</strong> for that cast member.</p>
   <ul class="cast">
     <li><span class="role">Narrator <em>(no need to memorise lines)</em>:</span> <span class="who">Madeleine</span></li>
     <li><span class="role">Scrooge:</span> <span class="who">Bebe</span><span class="cost">Top hat, black coat, night gown</span></li>
