@@ -21,6 +21,10 @@
     th,td{ text-align:left; padding:8px 11px; border-bottom:1px solid #eee3cf; vertical-align:top; }
     th{ background:#f7efdd; }
     @media(max-width:520px){ table{ font-size:.82rem; } th,td{ padding:8px 6px; } }
+    td{ vertical-align:middle; }
+    .p{ display:flex; align-items:center; gap:9px; }
+    .p img{ width:44px; height:44px; flex:none; border-radius:50%; object-fit:cover; border:2px solid #c8962a; background:#eee3cf; }
+    @media(max-width:520px){ .p{ flex-direction:column; gap:3px; text-align:center; } }
     a{ color:#1f7a4d; font-weight:bold; }
   </style>
 </head>
@@ -32,37 +36,37 @@
   </header>
   <table class="rota">
     <tr><th>Job</th><th>Day</th><th>Person 1</th><th>Person 2</th></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Christmas Chilli</b></td><td>Wed 23rd</td><td>Denis</td><td>Maddy</td></tr>
-    <tr><td>🍴 Table setters</td><td>Wed 23rd</td><td>Milly</td><td>Bebe</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Wed 23rd</td><td>Felicity</td><td>Cada</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Breakfast - Panatone</b></td><td>Thu 24th</td><td>Felicity</td><td>Elsa</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Thu 24th</td><td>Rafael</td><td>Waleed</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Erick's Special Salmon</b></td><td>Thu 24th</td><td>Erick</td><td>Maders</td></tr>
-    <tr><td>🍴 Table setters</td><td>Thu 24th</td><td>Maders</td><td>Rafael</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Thu 24th</td><td>Alasdair</td><td>Sebastian</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Chicken soup</b></td><td>Thu 24th</td><td>Erick</td><td>Maders</td></tr>
-    <tr><td>🍴 Table setters</td><td>Thu 24th</td><td>Felicity</td><td>Fernando</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Thu 24th</td><td>Steph</td><td>Milly</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Pioneer Breakfast</b></td><td>Fri 25th</td><td>Denis</td><td>Maddy</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Fri 25th</td><td>Waleed</td><td>Madeleine</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Christmas Dinner</b></td><td>Fri 25th</td><td>Denis</td><td>Maddy</td></tr>
-    <tr><td>🍴 Table setters</td><td>Fri 25th</td><td>Milly</td><td>Maddy</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Fri 25th</td><td>Steve</td><td>Cada</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Christmas Supper</b></td><td>Fri 25th</td><td>Felicity</td><td>Madeleine</td></tr>
-    <tr><td>🍴 Table setters</td><td>Fri 25th</td><td>Waleed</td><td>Fernando</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Fri 25th</td><td>Elsa</td><td>Bebe</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Breakfast - Panatone</b></td><td>Sat 26th</td><td>Felicity</td><td>Steph</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Sat 26th</td><td>Alasdair</td><td>Fernando</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Jumping Beef</b></td><td>Sat 26th</td><td>Erick</td><td>Maders</td></tr>
-    <tr><td>🍴 Table setters</td><td>Sat 26th</td><td>Waleed</td><td>Madeleine</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Sat 26th</td><td>Felicity</td><td>Sebastian</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Spaghetti Bolognese</b></td><td>Sat 26th</td><td>Erick</td><td>Maders</td></tr>
-    <tr><td>🍴 Table setters</td><td>Sat 26th</td><td>Sebastian</td><td>Steph</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Sat 26th</td><td>Steve</td><td>Alasdair</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Breakfast - Panatone</b></td><td>Sun 27th</td><td>Steph</td><td>Alasdair</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Sun 27th</td><td>Maders</td><td>Fernando</td></tr>
-    <tr style="background:#f6fbf7"><td><b>🍽️ Restaurant for 12</b></td><td>Sun 27th</td><td>Jim</td><td>Margaret</td></tr>
-    <tr><td>🫧 Washing-up</td><td>Sun 27th</td><td>Jim</td><td>Margaret</td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Christmas Chilli</b></td><td>Wed 23rd</td><td><span class="p"><img src="Denis.jpg" alt="" width="44" height="44">Denis</span></td><td><span class="p"><img src="Maddy.jpg" alt="" width="44" height="44">Maddy</span></td></tr>
+    <tr><td>🍴 Table setters</td><td>Wed 23rd</td><td><span class="p"><img src="kids/Milly.jpg" alt="" width="44" height="44">Milly</span></td><td><span class="p"><img src="kids/Bebe.jpg" alt="" width="44" height="44">Bebe</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Wed 23rd</td><td><span class="p"><img src="Felicity.jpg" alt="" width="44" height="44">Felicity</span></td><td><span class="p"><img src="Cada.jpg" alt="" width="44" height="44">Cada</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Breakfast - Panatone</b></td><td>Thu 24th</td><td><span class="p"><img src="Felicity.jpg" alt="" width="44" height="44">Felicity</span></td><td><span class="p"><img src="kids/Elsa.jpg" alt="" width="44" height="44">Elsa</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Thu 24th</td><td><span class="p"><img src="kids/Rafa.jpg" alt="" width="44" height="44">Rafael</span></td><td><span class="p"><img src="Waleed.jpg" alt="" width="44" height="44">Waleed</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Erick's Special Salmon</b></td><td>Thu 24th</td><td><span class="p"><img src="Erick.jpg" alt="" width="44" height="44">Erick</span></td><td><span class="p"><img src="Maders.jpg" alt="" width="44" height="44">Maders</span></td></tr>
+    <tr><td>🍴 Table setters</td><td>Thu 24th</td><td><span class="p"><img src="Maders.jpg" alt="" width="44" height="44">Maders</span></td><td><span class="p"><img src="kids/Rafa.jpg" alt="" width="44" height="44">Rafael</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Thu 24th</td><td><span class="p"><img src="Alasdair.jpg" alt="" width="44" height="44">Alasdair</span></td><td><span class="p"><img src="kids/Sebas.jpg" alt="" width="44" height="44">Sebastian</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Chicken soup</b></td><td>Thu 24th</td><td><span class="p"><img src="Erick.jpg" alt="" width="44" height="44">Erick</span></td><td><span class="p"><img src="Maders.jpg" alt="" width="44" height="44">Maders</span></td></tr>
+    <tr><td>🍴 Table setters</td><td>Thu 24th</td><td><span class="p"><img src="Felicity.jpg" alt="" width="44" height="44">Felicity</span></td><td><span class="p"><img src="kids/Nano.jpg" alt="" width="44" height="44">Fernando</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Thu 24th</td><td><span class="p"><img src="Steph.jpg" alt="" width="44" height="44">Steph</span></td><td><span class="p"><img src="kids/Milly.jpg" alt="" width="44" height="44">Milly</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Pioneer Breakfast</b></td><td>Fri 25th</td><td><span class="p"><img src="Denis.jpg" alt="" width="44" height="44">Denis</span></td><td><span class="p"><img src="Maddy.jpg" alt="" width="44" height="44">Maddy</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Fri 25th</td><td><span class="p"><img src="Waleed.jpg" alt="" width="44" height="44">Waleed</span></td><td><span class="p"><img src="kids/Mads.jpg" alt="" width="44" height="44">Madeleine</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Christmas Dinner</b></td><td>Fri 25th</td><td><span class="p"><img src="Denis.jpg" alt="" width="44" height="44">Denis</span></td><td><span class="p"><img src="Maddy.jpg" alt="" width="44" height="44">Maddy</span></td></tr>
+    <tr><td>🍴 Table setters</td><td>Fri 25th</td><td><span class="p"><img src="kids/Milly.jpg" alt="" width="44" height="44">Milly</span></td><td><span class="p"><img src="Maddy.jpg" alt="" width="44" height="44">Maddy</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Fri 25th</td><td><span class="p"><img src="Steve.jpg" alt="" width="44" height="44">Steve</span></td><td><span class="p"><img src="Cada.jpg" alt="" width="44" height="44">Cada</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Christmas Supper</b></td><td>Fri 25th</td><td><span class="p"><img src="Felicity.jpg" alt="" width="44" height="44">Felicity</span></td><td><span class="p"><img src="kids/Mads.jpg" alt="" width="44" height="44">Madeleine</span></td></tr>
+    <tr><td>🍴 Table setters</td><td>Fri 25th</td><td><span class="p"><img src="Waleed.jpg" alt="" width="44" height="44">Waleed</span></td><td><span class="p"><img src="kids/Nano.jpg" alt="" width="44" height="44">Fernando</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Fri 25th</td><td><span class="p"><img src="kids/Elsa.jpg" alt="" width="44" height="44">Elsa</span></td><td><span class="p"><img src="kids/Bebe.jpg" alt="" width="44" height="44">Bebe</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Breakfast - Panatone</b></td><td>Sat 26th</td><td><span class="p"><img src="Felicity.jpg" alt="" width="44" height="44">Felicity</span></td><td><span class="p"><img src="Steph.jpg" alt="" width="44" height="44">Steph</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Sat 26th</td><td><span class="p"><img src="Alasdair.jpg" alt="" width="44" height="44">Alasdair</span></td><td><span class="p"><img src="kids/Nano.jpg" alt="" width="44" height="44">Fernando</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Jumping Beef</b></td><td>Sat 26th</td><td><span class="p"><img src="Erick.jpg" alt="" width="44" height="44">Erick</span></td><td><span class="p"><img src="Maders.jpg" alt="" width="44" height="44">Maders</span></td></tr>
+    <tr><td>🍴 Table setters</td><td>Sat 26th</td><td><span class="p"><img src="Waleed.jpg" alt="" width="44" height="44">Waleed</span></td><td><span class="p"><img src="kids/Mads.jpg" alt="" width="44" height="44">Madeleine</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Sat 26th</td><td><span class="p"><img src="Felicity.jpg" alt="" width="44" height="44">Felicity</span></td><td><span class="p"><img src="kids/Sebas.jpg" alt="" width="44" height="44">Sebastian</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Spaghetti Bolognese</b></td><td>Sat 26th</td><td><span class="p"><img src="Erick.jpg" alt="" width="44" height="44">Erick</span></td><td><span class="p"><img src="Maders.jpg" alt="" width="44" height="44">Maders</span></td></tr>
+    <tr><td>🍴 Table setters</td><td>Sat 26th</td><td><span class="p"><img src="kids/Sebas.jpg" alt="" width="44" height="44">Sebastian</span></td><td><span class="p"><img src="Steph.jpg" alt="" width="44" height="44">Steph</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Sat 26th</td><td><span class="p"><img src="Steve.jpg" alt="" width="44" height="44">Steve</span></td><td><span class="p"><img src="Alasdair.jpg" alt="" width="44" height="44">Alasdair</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Breakfast - Panatone</b></td><td>Sun 27th</td><td><span class="p"><img src="Steph.jpg" alt="" width="44" height="44">Steph</span></td><td><span class="p"><img src="Alasdair.jpg" alt="" width="44" height="44">Alasdair</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Sun 27th</td><td><span class="p"><img src="Maders.jpg" alt="" width="44" height="44">Maders</span></td><td><span class="p"><img src="kids/Nano.jpg" alt="" width="44" height="44">Fernando</span></td></tr>
+    <tr style="background:#f6fbf7"><td><b>🍽️ Restaurant for 12</b></td><td>Sun 27th</td><td><span class="p"><img src="Jim.jpg" alt="" width="44" height="44">Jim</span></td><td><span class="p"><img src="Margaret.jpg" alt="" width="44" height="44">Margaret</span></td></tr>
+    <tr><td>🫧 Washing-up</td><td>Sun 27th</td><td><span class="p"><img src="Jim.jpg" alt="" width="44" height="44">Jim</span></td><td><span class="p"><img src="Margaret.jpg" alt="" width="44" height="44">Margaret</span></td></tr>
   </table>
   <p class="back"><a href="index.html">Back to Home</a></p>
 </div>
